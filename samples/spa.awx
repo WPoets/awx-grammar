@@ -1,0 +1,12 @@
+[query.posts_builder part=meta_query]
+ {
+  "key": "assignment_session",
+  "value": [ [aw2.get module.session.posts.comma /] ],
+  "relation": "[module.program_ID /]"
+ }
+[/query.posts_builder]
+[query.posts_builder part=run set="module.result" /]
+<script type=spa/axn axn='route.run' route_ajax='t/[template.ticket_id /]'>
+  $('.menu').click(function(e){ spa.page.update({ route: "[env.get route /]" }); });
+</script>
+<b>done</b>

@@ -1,0 +1,21 @@
+{
+  "name": "awx-grammar",
+  "displayName": "Awesome Enterprise (AWX)",
+  "description": "TextMate grammar for Awesome Enterprise shortcodes. Works in VS Code, Shiki and Phiki.",
+  "version": "1.0.0",
+  "publisher": "wpoets",
+  "license": "MIT",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      { "id": "awx", "aliases": ["Awesome Enterprise", "awx"], "extensions": [".awx"], "configuration": "./language-configuration.json" }
+    ],
+    "grammars": [
+      {
+        "language": "awx", "scopeName": "text.html.awx", "path": "./syntaxes/awx.tmLanguage.json",
+        "embeddedLanguages": { "source.sql.embedded.awx": "sql", "source.css.embedded.awx": "css", "source.json.embedded.awx": "json", "source.js": "javascript" }
+      }
+    ]
+  }
+}

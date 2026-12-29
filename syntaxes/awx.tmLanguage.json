@@ -1,0 +1,629 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "displayName": "Awesome Enterprise",
+  "name": "awx",
+  "scopeName": "text.html.awx",
+  "fileTypes": [
+    "awx"
+  ],
+  "aliases": [
+    "awesome",
+    "awesome-enterprise"
+  ],
+  "injections": {
+    "L:text.html.awx - meta.tag.awx - meta.tag.data.awx - comment.block.awx": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#embedded"
+        },
+        {
+          "include": "#tag"
+        },
+        {
+          "include": "#close"
+        }
+      ]
+    },
+    "L:text.html.awx - meta.tag.awx - meta.tag.data.awx - comment.block.awx - source.js - source.css - source.sql - source.json - string": {
+      "patterns": [
+        {
+          "include": "#data-tag"
+        },
+        {
+          "include": "#data-close"
+        }
+      ]
+    },
+    "R:text.html.awx - meta.tag.awx - comment.block.awx - meta.embedded.block.awx": {
+      "patterns": [
+        {
+          "include": "#close-late"
+        }
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#embedded"
+    },
+    {
+      "include": "#tag"
+    },
+    {
+      "include": "#close"
+    },
+    {
+      "include": "#data-tag"
+    },
+    {
+      "include": "#data-close"
+    },
+    {
+      "include": "#spa-script"
+    },
+    {
+      "include": "text.html.basic"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "begin": "//\\*",
+      "end": "\\*//",
+      "name": "comment.block.awx",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.begin.awx"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.awx"
+        }
+      }
+    },
+    "embedded": {
+      "patterns": [
+        {
+          "begin": "(\\[)(mysqli(?:\\.[\\w-]+)+)(?![\\w.-])",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.awx"
+            },
+            "2": {
+              "name": "entity.name.function.awx"
+            }
+          },
+          "end": "(/\\])|(\\[/)(\\2)(\\])",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.awx"
+            },
+            "2": {
+              "name": "punctuation.definition.tag.begin.awx"
+            },
+            "3": {
+              "name": "entity.name.function.awx"
+            },
+            "4": {
+              "name": "punctuation.definition.tag.end.awx"
+            }
+          },
+          "name": "meta.embedded.block.awx",
+          "patterns": [
+            {
+              "begin": "\\G",
+              "end": "(?=/\\])|(\\])",
+              "endCaptures": {
+                "1": {
+                  "name": "punctuation.definition.tag.end.awx"
+                }
+              },
+              "name": "meta.tag.awx",
+              "patterns": [
+                {
+                  "include": "#attributes"
+                }
+              ]
+            },
+            {
+              "begin": "(?<=\\])",
+              "end": "(?=\\[/(?:mysqli(?:\\.[\\w-]+)+)\\])",
+              "contentName": "source.sql.embedded.awx",
+              "patterns": [
+                {
+                  "include": "#comment"
+                },
+                {
+                  "include": "#embedded"
+                },
+                {
+                  "include": "#tag"
+                },
+                {
+                  "include": "#close"
+                },
+                {
+                  "include": "#sql-string"
+                },
+                {
+                  "include": "source.sql"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "begin": "(\\[)(templates\\.add)(?![\\w.-])(?=\\s+styles\\b)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.awx"
+            },
+            "2": {
+              "name": "entity.name.function.awx"
+            }
+          },
+          "end": "(/\\])|(\\[/)(\\2)(\\])",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.awx"
+            },
+            "2": {
+              "name": "punctuation.definition.tag.begin.awx"
+            },
+            "3": {
+              "name": "entity.name.function.awx"
+            },
+            "4": {
+              "name": "punctuation.definition.tag.end.awx"
+            }
+          },
+          "name": "meta.embedded.block.awx",
+          "patterns": [
+            {
+              "begin": "\\G",
+              "end": "(?=/\\])|(\\])",
+              "endCaptures": {
+                "1": {
+                  "name": "punctuation.definition.tag.end.awx"
+                }
+              },
+              "name": "meta.tag.awx",
+              "patterns": [
+                {
+                  "include": "#attributes"
+                }
+              ]
+            },
+            {
+              "begin": "(?<=\\])",
+              "end": "(?=\\[/(?:templates\\.add)\\])",
+              "contentName": "source.css.embedded.awx",
+              "patterns": [
+                {
+                  "include": "#comment"
+                },
+                {
+                  "include": "#embedded"
+                },
+                {
+                  "include": "#tag"
+                },
+                {
+                  "include": "#close"
+                },
+                {
+                  "include": "source.css"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "begin": "(\\[)(fields|query\\.posts_builder)(?![\\w.-])(?=[\\s\\]])",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.awx"
+            },
+            "2": {
+              "name": "variable.other.property.awx"
+            }
+          },
+          "end": "(/\\])|(\\[/)(\\2)(\\])",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.end.awx"
+            },
+            "2": {
+              "name": "punctuation.definition.tag.begin.awx"
+            },
+            "3": {
+              "name": "variable.other.property.awx"
+            },
+            "4": {
+              "name": "punctuation.definition.tag.end.awx"
+            }
+          },
+          "name": "meta.embedded.block.awx",
+          "patterns": [
+            {
+              "begin": "\\G",
+              "end": "(?=/\\])|(\\])",
+              "endCaptures": {
+                "1": {
+                  "name": "punctuation.definition.tag.end.awx"
+                }
+              },
+              "name": "meta.tag.awx",
+              "patterns": [
+                {
+                  "include": "#attributes"
+                }
+              ]
+            },
+            {
+              "begin": "(?<=\\])",
+              "end": "(?=\\[/(?:fields|query\\.posts_builder)\\])",
+              "contentName": "source.json.embedded.awx",
+              "patterns": [
+                {
+                  "include": "#comment"
+                },
+                {
+                  "include": "#embedded"
+                },
+                {
+                  "include": "#tag"
+                },
+                {
+                  "include": "#close"
+                },
+                {
+                  "include": "#data-tag"
+                },
+                {
+                  "include": "#data-close"
+                },
+                {
+                  "include": "source.json"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "tag": {
+      "begin": "(\\[)(?:((?:if|and|or|loop|do|cond|switch|while|for|foreach|arr_each|arr_map|arr_filter|arr_reduce)(?:\\.[\\w@^-]+)+)|([A-Za-z_@][\\w@^-]*(?:\\.[\\w@^-]+)+))(?![\\w-])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.awx"
+        },
+        "2": {
+          "name": "keyword.control.awx"
+        },
+        "3": {
+          "name": "entity.name.function.awx"
+        }
+      },
+      "end": "/?\\]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.awx"
+        }
+      },
+      "name": "meta.tag.awx",
+      "patterns": [
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    "close": {
+      "match": "(\\[/)(?!mysqli\\.|templates\\.add\\]|query\\.posts_builder\\])(?:((?:if|and|or|loop|do|cond|switch|while|for|foreach|arr_each|arr_map|arr_filter|arr_reduce)(?:\\.[\\w@^-]+)+)|([A-Za-z_@][\\w@^-]*(?:\\.[\\w@^-]+)+))(\\])",
+      "name": "meta.tag.awx",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.awx"
+        },
+        "2": {
+          "name": "keyword.control.awx"
+        },
+        "3": {
+          "name": "entity.name.function.awx"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.end.awx"
+        }
+      }
+    },
+    "close-late": {
+      "match": "(\\[/)(mysqli\\.[\\w.-]+|templates\\.add|query\\.posts_builder)(\\])",
+      "name": "meta.tag.awx",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.awx"
+        },
+        "2": {
+          "name": "entity.name.function.awx"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.awx"
+        }
+      }
+    },
+    "spa-script": {
+      "begin": "(<)(script)(?=[^>]*spa/axn)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.html"
+        }
+      },
+      "end": "(</)(script)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.html"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.html"
+        }
+      },
+      "name": "meta.embedded.block.spa.awx",
+      "patterns": [
+        {
+          "begin": "\\G",
+          "end": ">",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.html"
+            }
+          },
+          "patterns": [
+            {
+              "include": "text.html.basic#attribute"
+            }
+          ]
+        },
+        {
+          "begin": "(?<=>)",
+          "end": "(?=</script)",
+          "contentName": "source.js",
+          "patterns": [
+            {
+              "include": "source.js"
+            }
+          ]
+        }
+      ]
+    },
+    "data-tag": {
+      "begin": "(\\[)([A-Za-z_][\\w-]*)(?=\\s+[\\w\\\"'{]|\\s*/?\\])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.awx"
+        },
+        "2": {
+          "name": "variable.other.property.awx"
+        }
+      },
+      "end": "/?\\]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.awx"
+        }
+      },
+      "name": "meta.tag.data.awx",
+      "patterns": [
+        {
+          "include": "#attributes"
+        }
+      ]
+    },
+    "data-close": {
+      "match": "(\\[/)(?!fields\\])([A-Za-z_][\\w-]*)(\\])",
+      "name": "meta.tag.data.awx",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.awx"
+        },
+        "2": {
+          "name": "variable.other.property.awx"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.awx"
+        }
+      }
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "match": "(?<![\\w.])(c\\.[\\w-]+)\\s*(=)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.condition.awx"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.awx"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w.])(m\\.[\\w-]+)\\s*(=)",
+          "captures": {
+            "1": {
+              "name": "support.function.modifier.awx"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.awx"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w.])(o\\.[\\w-]+)\\s*(=)",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.output.awx"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.awx"
+            }
+          }
+        },
+        {
+          "match": "([A-Za-z_@][\\w.@:-]*)\\s*(=)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.awx"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.awx"
+            }
+          }
+        },
+        {
+          "include": "#string-double"
+        },
+        {
+          "include": "#string-single"
+        },
+        {
+          "include": "#interpolation"
+        },
+        {
+          "match": "\\b((?:int|num|float|str|bool|comma|get|x|i|s|b|path|arr))(:)(-?\\d+(?:\\.\\d+)?)(?![\\w.])",
+          "captures": {
+            "1": {
+              "name": "storage.type.cast.awx"
+            },
+            "2": {
+              "name": "punctuation.separator.cast.awx"
+            },
+            "3": {
+              "name": "constant.numeric.awx"
+            }
+          }
+        },
+        {
+          "match": "\\b((?:int|num|float|str|bool|comma|get|x|i|s|b|path|arr))(:)(true|false|yes|no|null)(?![\\w.])",
+          "captures": {
+            "1": {
+              "name": "storage.type.cast.awx"
+            },
+            "2": {
+              "name": "punctuation.separator.cast.awx"
+            },
+            "3": {
+              "name": "constant.language.awx"
+            }
+          }
+        },
+        {
+          "match": "\\b((?:int|num|float|str|bool|comma|get|x|i|s|b|path|arr))(:)([^\\s\\]\\\"'/{]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.cast.awx"
+            },
+            "2": {
+              "name": "punctuation.separator.cast.awx"
+            },
+            "3": {
+              "name": "string.unquoted.awx"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w.])-?\\d+(?:\\.\\d+)?(?![\\w.])",
+          "name": "constant.numeric.awx"
+        },
+        {
+          "match": "(?<![\\w.])(?:yes|no|true|false|null)(?![\\w.])",
+          "name": "constant.language.awx"
+        },
+        {
+          "match": "@?[A-Za-z_][\\w@-]*(?:\\.[\\w@-]+)+",
+          "name": "variable.other.path.awx"
+        },
+        {
+          "match": "(?<==)[^\\s\\]\\\"'/{]+",
+          "name": "string.unquoted.awx"
+        }
+      ]
+    },
+    "string-double": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.awx",
+      "patterns": [
+        {
+          "include": "#cast-in-string"
+        },
+        {
+          "include": "#interpolation"
+        }
+      ]
+    },
+    "string-single": {
+      "begin": "'",
+      "end": "'",
+      "name": "string.quoted.single.awx",
+      "patterns": [
+        {
+          "include": "#cast-in-string"
+        },
+        {
+          "include": "#interpolation"
+        }
+      ]
+    },
+    "cast-in-string": {
+      "match": "(?<=[\\\"'])((?:int|num|float|str|bool|comma|get|x|i|s|b|path|arr))(:)(?=\\S)",
+      "captures": {
+        "1": {
+          "name": "storage.type.cast.awx"
+        },
+        "2": {
+          "name": "punctuation.separator.cast.awx"
+        }
+      }
+    },
+    "sql-string": {
+      "begin": "'",
+      "end": "'",
+      "name": "string.quoted.single.sql",
+      "patterns": [
+        {
+          "include": "#tag"
+        }
+      ]
+    },
+    "interpolation": {
+      "match": "(\\{\\{?)([\\w.@-]+)((?:\\s[^{}]*)?)(\\}\\}?)",
+      "name": "meta.interpolation.awx",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.template-expression.begin.awx"
+        },
+        "2": {
+          "name": "variable.other.interpolated.awx"
+        },
+        "4": {
+          "name": "punctuation.definition.template-expression.end.awx"
+        }
+      }
+    }
+  }
+}

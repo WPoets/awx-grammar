@@ -1,0 +1,30 @@
+[templates.add register]
+  [gt_blocks.register]
+    [config]
+      [name]my-block[/name]
+      [sidebar_tabs]section_style[/sidebar_tabs]
+    [/config]
+    [render_service _value="gb_blocks.my-block.render" /]
+  [/gt_blocks.register]
+[/templates.add]
+[templates.add controls]
+  [arr.create o.set='template.controls']
+    [sections new]
+      [name _value='section_content' /]
+      [fields new]
+        { "type": "text", "name": "title", "options": [ { "label": "A" } ], "on": true }
+      [/fields]
+    [/sections]
+  [/arr.create]
+  [template.return template.controls /]
+[/templates.add]
+[templates.add styles]
+@layer blocks {
+  .wp-block-dgb-my-block { color: var(--awx-color-primary); }
+}
+[/templates.add]
+[templates.add render]
+<div [template.get wp.wrapper_attributes /]>
+  <h2>[template.get content.title /]</h2>
+</div>
+[/templates.add]

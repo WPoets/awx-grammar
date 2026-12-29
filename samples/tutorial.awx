@@ -1,0 +1,24 @@
+//* Fetch the latest posts,
+    then print them *//
+[wp.get wpdb o.set="template.wpdb" /]
+[str.create "{template.wpdb.prefix}posts" o.set="template.posts_table" /]
+[mysqli.multi.fetch.rows o.set="template.posts"]
+  SET @cat = [esc.str request.category /];
+  //* only published *//
+  SELECT ID, post_title FROM [esc.table template.posts_table /]
+  WHERE post_status = 'publish' AND slug LIKE '%[esc.like req.slug /]%' LIMIT 10;
+[/mysqli.multi.fetch.rows]
+[if.equal lhs="{template.role}" rhs="admin" c.user_can=editor]
+  <a class="btn" href="[wp.get option.siteurl /]/admin" data-id='[env.get id /]'>Admin</a>
+[/if.equal]
+[loop.@i template.posts]
+  <p>[env.@i.index /] [env.@i.item.post_title m.words=int:10 m.upper=yes /]</p>
+[/loop.@i]
+[env.set age=int:30 is_active=bool:true n=42 name="x:request2.get username" /]
+[template.set_array opts]
+  [method]GET[/method]
+  [header]Authorization: Basic [env.get template.token /][/header]
+[/template.set_array]
+<style>.a { color: [env.get color /]; } [data-x] { top: 0 }</style>
+<script>var u = "[wp.get option.siteurl /]"; if (a[0]) { go(arr[i]); }</script>
+[env.echo template.opts /]
